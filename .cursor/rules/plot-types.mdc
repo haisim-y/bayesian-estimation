@@ -1,0 +1,19 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+---
+description: Auto-plot histograms, scatter plots, and function curves
+globs: ["*.py", "*.ipynb"]
+alwaysApply: false
+---
+
+@plot_types
+
+When user requests “scatter”, “histogram”, or defines a function f(x)=...:
+- Generate example code:
+  - Histogram: `plt.hist(data, bins=30)`
+  - Scatter: `plt.scatter(x, y)`
+  - Function plot: generate `x = np.linspace()`, compute `y`, then `plt.plot(x, y)`
+- Include explanation of what the plot demonstrates (distribution, correlation, functional shape).

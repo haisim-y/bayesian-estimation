@@ -1,0 +1,43 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+---
+description: Auto-generate Matplotlib plots with explanations for numeric data
+globs:
+  - "*.py"
+  - "*.ipynb"
+alwaysApply: true
+---
+
+When user code or requests involve numeric data analysis:
+- Detect operations on numeric arrays, dataframes, or list-like structures.
+- Automatically insert `import matplotlib.pyplot as plt` if not present.
+- Create a plot function `def plot_data(x, y=None, kind="line"):` with sensible defaults.
+- Generate sample usage inside the same cell or file.
+- Explain chart elements after the code:
+  * `x` = horizontal axis (e.g., time/index)
+  * `y` = dependent values
+  * `kind` = line, bar, scatter, histogram
+  * Use `plt.show()` to display.
+
+Example: When user writes `data = [1, 2, 3, 4]`, cursor should:
+```python
+import matplotlib.pyplot as plt
+
+def plot_data(x, y=None, kind="line"):
+    y = y or x
+    plt.figure(figsize=(6,4))
+    if kind == "line":
+        plt.plot(x, y, marker='o')
+    elif kind == "bar":
+        plt.bar(range(len(y)), y)
+    plt.title("Plot")
+    plt.xlabel("Index")
+    plt.ylabel("Value")
+    plt.grid(True)
+    plt.show()
+
+# Usage
+plot_data(data)
